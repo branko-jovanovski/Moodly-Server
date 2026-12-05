@@ -1,0 +1,31 @@
+## --- 1. C# / .NET bildovani fajlovi (OBAVEZNO) ---
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+out/
+
+## --- 2. macOS specifični fajlovi (Za vaš Mac) ---
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+## --- 3. Windows specifični fajlovi (Za kolege) ---
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+## --- 4. Visual Studio & VS Code podešavanja ---
+.vs/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## --- 5. Lokalne baze podataka i tajne ---
+*.db
+*.db-shm
+*.db-wal
+appsettings.Local.json
