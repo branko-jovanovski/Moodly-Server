@@ -1,0 +1,13 @@
+$kind: http-request
+name: http://localhost:5218/api/Groups
+url: http://localhost:5218/api/Groups
+method: POST
+body:
+  type: json
+  content: |-
+    {
+      "courseId": 4,
+      "name": "Prisutni - Test 2",
+      "description": "Grupa za prisutne studente"
+    }
+order: 1534544734913383

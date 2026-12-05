@@ -1,0 +1,8 @@
+$kind: http-request
+name: Get Students by course
+url: http://localhost:5218/api/Students/course/:courseId
+method: GET
+pathVariables:
+  - key: courseId
+    value: "6"
+order: 139731860007847

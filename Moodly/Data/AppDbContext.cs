@@ -9,10 +9,8 @@ namespace Moodly.Data
         {
         }
 
-        // Tabela u bazi koja čuva sve sesije testiranja koje profesor otvori:
+        public DbSet<Student> Students { get; set; }
         public DbSet<TestSession> TestSessions { get; set; }
-
-        // Tabela u bazi koja čuva sve studente kojima je potvrđeno prisustvo i otključan test:
         public DbSet<StudentTestAccess> StudentTestAccesses { get; set; }
     }
 }

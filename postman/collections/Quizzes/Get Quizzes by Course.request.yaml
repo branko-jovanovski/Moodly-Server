@@ -1,0 +1,8 @@
+$kind: http-request
+name: Get Quizzes by Course
+url: http://localhost:5218/api/Quizzes/course/:courseId
+method: GET
+pathVariables:
+  - key: courseId
+    value: "6"
+order: 1796508864404

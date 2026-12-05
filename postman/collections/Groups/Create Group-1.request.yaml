@@ -1,0 +1,16 @@
+$kind: http-request
+name: Create Group
+url: http://localhost:5218/api/Groups/:groupId/members/:moodleUserId
+method: DELETE
+pathVariables:
+  groupId: ""
+  moodleUserId: ""
+body:
+  type: json
+  content: |-
+    {
+      "courseId": 4,
+      "name": "Prisutni - Test 2",
+      "description": "Grupa za prisutne studente"
+    }
+order: 714244458981665

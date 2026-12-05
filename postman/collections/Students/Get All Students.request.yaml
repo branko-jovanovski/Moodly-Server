@@ -1,0 +1,5 @@
+$kind: http-request
+name: Get All Students
+url: http://localhost:5218/api/Students
+method: GET
+order: 1796507547711

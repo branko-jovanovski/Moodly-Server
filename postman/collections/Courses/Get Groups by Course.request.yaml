@@ -1,0 +1,8 @@
+$kind: http-request
+name: Get Groups by Course
+url: http://localhost:5218/api/Courses/:courseId/groups
+method: GET
+pathVariables:
+  - key: courseId
+    value: "6"
+order: 1796507633912

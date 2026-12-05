@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="sr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Moodly — Dashboard za profesora (LE-2)</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      }
+      body {
+        background: #0f172a;
+        color: #e2e8f0;
+        min-height: 100vh;
+        padding: 24px;
+      }
+
+      /* Header */
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 1280px;
+        margin: 0 auto 24px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid #1e293b;
+      }
+      .logo {
+        font-size: 24px;
+        font-weight: 700;
+        color: #38bdf8;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .logo span {
+        font-size: 13px;
+        background: #1e293b;
+        color: #94a3b8;
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-weight: 500;
+      }
+      .header-links a {
+        color: #94a3b8;
+        text-decoration: none;
+        font-size: 14px;
+        background: #1e293b;
+        padding: 8px 14px;
+        border-radius: 8px;
+        transition: 0.2s;
+      }
+      .header-links a:hover {
+        background: #334155;
+        color: #fff;
+      }
+
+      /* Grid Layout */
+      .container {
+        max-width: 1280px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 420px 1fr;
+        gap: 24px;
+      }
+      @media (max-width: 960px) {
+        .container {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* Cards */
+      .card {
+        background: #1e293b;
+        border: 1px solid #334155;
+        border-radius: 14px;
+        padding: 20px;
+        margin-bottom: 20px;
+      }
+      .card h2 {
+        font-size: 17px;
+        margin-bottom: 16px;
+        color: #f8fafc;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      /* Forms */
+      label {
+        display: block;
+        font-size: 13px;
+        color: #94a3b8;
+        margin-bottom: 6px;
+        margin-top: 12px;
+      }
+      select,
+      input {
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 8px;
+        border: 1px solid #334155;
+        background: #0f172a;
+        color: #f8fafc;
+        font-size: 14px;
+        outline: none;
+      }
+      select:focus,
+      input:focus {
+        border-color: #38bdf8;
+      }
+      .inline-row {
+        display: flex;
+        gap: 8px;
+        margin-top: 8px;
+      }
+
+      /* Buttons */
+      button {
+        cursor: pointer;
+        border: none;
+        border-radius: 8px;
+        padding: 11px 16px;
+        font-size: 14px;
+        font-weight: 600;
+        transition: 0.2s;
+      }
+      .btn-primary {
+        background: #0284c7;
+        color: #fff;
+        width: 100%;
+        margin-top: 16px;
+      }
+      .btn-primary:hover {
+        background: #0369a1;
+      }
+      .btn-success {
+        background: #059669;
+        color: #fff;
+        width: 100%;
+        margin-top: 14px;
+      }
+      .btn-success:hover {
+        background: #047857;
+      }
+      .btn-secondary {
+        background: #334155;
+        color: #e2e8f0;
+        white-space: nowrap;
+      }
+      .btn-secondary:hover {
+        background: #475569;
+      }
+      .btn-danger {
+        background: #dc2626;
+        color: #fff;
+        padding: 6px 12px;
+        font-size: 12px;
+      }
+      .btn-danger:hover {
+        background: #b91c1c;
+      }
+
+      /* Toast */
+      #toast {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        padding: 14px 20px;
+        border-radius: 10px;
+        font-size: 14px;
+        font-weight: 500;
+        display: none;
+        z-index: 999;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+        max-width: 400px;
+      }
+      .toast-ok {
+        background: #065f46;
+        border: 1px solid #10b981;
+        color: #ecfdf5;
+      }
+      .toast-err {
+        background: #7f1d1d;
+        border: 1px solid #ef4444;
+        color: #fef2f2;
+      }
+
+      /* Sessions & Tables */
+      .session-box {
+        background: #0f172a;
+        border: 1px solid #334155;
+        border-radius: 10px;
+        padding: 16px;
+        margin-bottom: 14px;
+      }
+      .session-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .badge {
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+      .badge-active {
+        background: #064e3b;
+        color: #34d399;
+        border: 1px solid #059669;
+      }
+      .badge-closed {
+        background: #334155;
+        color: #94a3b8;
+      }
+      .badge-qr {
+        background: #1e3a8a;
+        color: #93c5fd;
+      }
+      .meta {
+        font-size: 13px;
+        color: #94a3b8;
+        margin-bottom: 12px;
+      }
+      .meta strong {
+        color: #e2e8f0;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 9px 10px;
+        border-bottom: 1px solid #1e293b;
+      }
+      th {
+        color: #94a3b8;
+        font-weight: 600;
+        font-size: 12px;
+      }
+      .empty {
+        color: #64748b;
+        font-size: 13px;
+        font-style: italic;
+        padding: 8px 0;
+      }
+      .live-dot {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        background: #10b981;
+        border-radius: 50%;
+        margin-right: 6px;
+        animation: pulse 1.5s infinite;
+      }
+      @keyframes pulse {
+        0% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.3;
+        }
+        100% {
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="toast"></div>
+
+    <div class="header">
+      <div class="logo">
+        🎓 Moodly <span>LE-2 | Plasiranje testova prisutnim studentima</span>
+      </div>
+      <div class="header-links">
+        <a href="/" target="_blank">⚙️ Swagger API</a>
+      </div>
+    </div>
+
+    <div class="container">
+      <!-- LEVA KOLONA: Kontrole za profesora + Simulator -->
+      <div>
+        <div class="card">
+          <h2>🚀 Nova sesija testiranja (Profesor)</h2>
+
+          <label>1. Izaberi Moodle kurs:</label>
+          <select id="courseSelect" onchange="onCourseChange()">
+            <option value="">Učitavanje kurseva...</option>
+          </select>
+
+          <label>2. Izaberi test / kviz sa kursa:</label>
+          <select id="quizSelect" onchange="onQuizChange()">
+            <option value="">Izaberi kurs prvo...</option>
+          </select>
+          <input
+            type="text"
+            id="testNameInput"
+            placeholder="Naziv testa (npr. Kviz 1)"
+            style="margin-top: 8px"
+          />
+
+          <label>3. Moodle grupa koja otključava test:</label>
+          <select id="groupSelect" onchange="loadGroupMembers()">
+            <option value="">Izaberi kurs prvo...</option>
+          </select>
+
+          <div class="inline-row">
+            <input
+              type="text"
+              id="newGroupName"
+              placeholder="Naziv nove grupe (opciono)"
+            />
+            <button class="btn-secondary" onclick="createNewGroup()">
+              + Napravi grupu
+            </button>
+          </div>
+
+          <label>4. Šifra časa / QR koda (za kolege LII-1):</label>
+          <input type="text" id="sessionCodeInput" value="SESIJA-01" />
+
+          <button class="btn-primary" onclick="createSession()">
+            Otvori sesiju testiranja
+          </button>
+        </div>
+
+        <!-- SIMULATOR TIMA LII-1 -->
+        <div class="card">
+          <h2>📱 Simulator skeniranja (Tim LII-1)</h2>
+          <p style="font-size: 12px; color: #94a3b8; margin-bottom: 10px">
+            Simulira dolazak zahteva od sistema LII-1 kada student u učionici
+            skenira QR kod ili NFC.
+          </p>
+
+          <label>Izaberi studenta sa kursa:</label>
+          <select id="studentSelect">
+            <option value="">Učitavanje studenata...</option>
+          </select>
+
+          <label>Kod aktivne sesije (sa QR koda):</label>
+          <input type="text" id="simSessionCode" value="SESIJA-01" />
+
+          <label>Metod geolokacije:</label>
+          <select id="simMethod">
+            <option value="QR">QR Kod + Geolokacija</option>
+            <option value="NFC">NFC Tag + Geolokacija</option>
+          </select>
+
+          <button class="btn-success" onclick="simulatePresence()">
+            ✅ Potvrdi prisustvo i otključaj test
+          </button>
+        </div>
+      </div>
+
+      <!-- DESNA KOLONA: Uživo monitor sesija i Moodle grupe -->
+      <div>
+        <div class="card">
+          <h2>
+            <span class="live-dot"></span> Aktivne sesije i otključani testovi
+            (Uživo)
+          </h2>
+          <div id="sessionsContainer">
+            <p class="empty">Učitavanje sesija...</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>
+            👥 Trenutni članovi izabrane Moodle grupe (Direktno sa Moodle-a)
+          </h2>
+          <div id="groupMembersContainer">
+            <p class="empty">Izaberite kurs i grupu sa leve strane.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const API = ""; // Isti server (http://localhost:5218)
+
+      function showToast(msg, isError = false) {
+        const t = document.getElementById("toast");
+        t.textContent = msg;
+        t.className = isError ? "toast-err" : "toast-ok";
+        t.style.display = "block";
+        setTimeout(() => {
+          t.style.display = "none";
+        }, 4000);
+      }
+
+      // 1. Učitaj sve kurseve sa Moodle-a
+      async function loadCourses() {
+        try {
+          const res = await fetch(`${API}/api/Courses`);
+          const courses = await res.json();
+          const sel = document.getElementById("courseSelect");
+          sel.innerHTML = "";
+          if (!Array.isArray(courses) || courses.length === 0) {
+            sel.innerHTML = `<option value="">Nema kurseva na Moodle-u</option>`;
+            return;
+          }
+          courses.forEach((c) => {
+            const code = c.idnumber ? ` [${c.idnumber}]` : "";
+            sel.innerHTML += `<option value="${c.id}">${c.fullname}${code} (ID: ${c.id})</option>`;
+          });
+          await onCourseChange();
+        } catch (e) {
+          showToast("Greška pri učitavanju kurseva sa Moodle-a.", true);
+        }
+      }
+
+      // 2. Kada se izabere kurs -> učitaj Kvizove, Grupe i Studente za taj kurs
+      async function onCourseChange() {
+        const courseId = document.getElementById("courseSelect").value;
+        if (!courseId) return;
+
+        // Kvizovi
+        const qRes = await fetch(`${API}/api/Quizzes/course/${courseId}`);
+        const qData = await qRes.json();
+        const qSel = document.getElementById("quizSelect");
+        qSel.innerHTML = "";
+        if (qData.quizzes && qData.quizzes.length > 0) {
+          qData.quizzes.forEach((q) => {
+            qSel.innerHTML += `<option value="${q.name}">${q.name} (ID: ${q.id})</option>`;
+          });
+          document.getElementById("testNameInput").value =
+            qData.quizzes[0].name;
+        } else {
+          qSel.innerHTML = `<option value="">Nema kreiranih kvizova na kursu</option>`;
+          document.getElementById("testNameInput").value = "Kviz 1";
+        }
+
+        // Grupe
+        await loadGroups(courseId);
+
+        // Studenti na kursu (za simulator)
+        const sRes = await fetch(`${API}/api/Students/course/${courseId}`);
+        const sData = await sRes.json();
+        const sSel = document.getElementById("studentSelect");
+        sSel.innerHTML = "";
+        if (sData.students && sData.students.length > 0) {
+          sData.students.forEach((s) => {
+            sSel.innerHTML += `<option value="${s.email}">${s.fullName} (${s.email})</option>`;
+          });
+        } else {
+          sSel.innerHTML = `<option value="">Nema upisanih studenata na kursu</option>`;
+        }
+      }
+
+      function onQuizChange() {
+        const val = document.getElementById("quizSelect").value;
+        if (val) document.getElementById("testNameInput").value = val;
+      }
+
+      async function loadGroups(courseId) {
+        const gRes = await fetch(`${API}/api/Courses/${courseId}/groups`);
+        const groups = await gRes.json();
+        const gSel = document.getElementById("groupSelect");
+        gSel.innerHTML = "";
+        if (Array.isArray(groups) && groups.length > 0) {
+          groups.forEach((g) => {
+            gSel.innerHTML += `<option value="${g.id}">${g.name} (Group ID: ${g.id})</option>`;
+          });
+          await loadGroupMembers();
+        } else {
+          gSel.innerHTML = `<option value="">Nema grupa (napravi novu ispod)</option>`;
+          document.getElementById("groupMembersContainer").innerHTML =
+            `<p class="empty">Nema izabrane grupe.</p>`;
+        }
+      }
+
+      // 3. Napravi novu grupu na Moodle-u
+      async function createNewGroup() {
+        const courseId = parseInt(
+          document.getElementById("courseSelect").value,
+        );
+        const name = document.getElementById("newGroupName").value.trim();
+        if (!courseId || !name)
+          return showToast("Unesite naziv nove grupe!", true);
+
+        const res = await fetch(`${API}/api/Groups`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            courseId,
+            name,
+            description: "Kreirano iz Moodly Dashboard-a",
+          }),
+        });
+        const data = await res.json();
+        if (res.ok) {
+          showToast(data.message);
+          document.getElementById("newGroupName").value = "";
+          await loadGroups(courseId);
+        } else {
+          showToast(data.message || "Greška pri kreiranju grupe.", true);
+        }
+      }
+
+      // 4. Učitaj članove izabrane Moodle grupe uživo
+      async function loadGroupMembers() {
+        const groupId = document.getElementById("groupSelect").value;
+        if (!groupId) return;
+
+        const res = await fetch(`${API}/api/Groups/${groupId}/members`);
+        const data = await res.json();
+        const box = document.getElementById("groupMembersContainer");
+
+        if (!res.ok || !data.students || data.students.length === 0) {
+          box.innerHTML = `<p class="empty">Grupa (ID: ${groupId}) je trenutno prazna (niko nema pristup testu).</p>`;
+          return;
+        }
+
+        let html = `<table><thead><tr><th>Student</th><th>Email</th><th>Moodle ID</th><th>Akcija</th></tr></thead><tbody>`;
+        data.students.forEach((s) => {
+          html += `<tr>
+                <td><strong>${s.fullName}</strong></td>
+                <td>${s.email}</td>
+                <td>#${s.moodleUserId}</td>
+                <td><button class="btn-danger" onclick="removeFromGroup(${groupId}, ${s.moodleUserId})">Izbaci</button></td>
+            </tr>`;
+        });
+        html += `</tbody></table>`;
+        box.innerHTML = html;
+      }
+
+      async function removeFromGroup(groupId, moodleUserId) {
+        const res = await fetch(
+          `${API}/api/Groups/${groupId}/members/${moodleUserId}`,
+          { method: "DELETE" },
+        );
+        const data = await res.json();
+        if (res.ok) {
+          showToast(data.message);
+          loadGroupMembers();
+          loadSessions();
+        } else {
+          showToast(data.message || "Greška pri izbacivanju.", true);
+        }
+      }
+
+      // 5. Profesor otvara sesiju testiranja
+      async function createSession() {
+        const courseId = parseInt(
+          document.getElementById("courseSelect").value,
+        );
+        const groupId = parseInt(document.getElementById("groupSelect").value);
+        const testName = document.getElementById("testNameInput").value.trim();
+        const code = document.getElementById("sessionCodeInput").value.trim();
+
+        if (!courseId || !groupId || !testName || !code) {
+          return showToast(
+            "Popunite sva polja (kurs, naziv testa, grupu i šifru sesije)!",
+            true,
+          );
+        }
+
+        const res = await fetch(`${API}/api/TestUnlock/sessions`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            testName: testName,
+            locationSessionCode: code,
+            moodleCourseId: courseId,
+            moodleUnlockGroupId: groupId,
+          }),
+        });
+        const data = await res.json();
+        if (res.ok) {
+          showToast(`Sesija '${code}' je otvorena!`);
+          document.getElementById("simSessionCode").value = code;
+          loadSessions();
+        } else {
+          showToast(data.message || "Greška pri otvaranju sesije.", true);
+        }
+      }
+
+      // 6. Simulacija zahteva od tima LII-1 (Otključavanje testa)
+      async function simulatePresence() {
+        const email = document.getElementById("studentSelect").value;
+        const code = document.getElementById("simSessionCode").value.trim();
+        const method = document.getElementById("simMethod").value;
+
+        if (!email || !code)
+          return showToast("Izaberite studenta i unesite kod sesije!", true);
+
+        const res = await fetch(`${API}/api/TestUnlock/confirm-presence`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            studentEmail: email,
+            locationSessionCode: code,
+            verificationMethod: method,
+          }),
+        });
+        const data = await res.json();
+        if (res.ok) {
+          showToast(data.message);
+          loadSessions();
+          loadGroupMembers();
+        } else {
+          showToast(data.message || "Greška pri otključavanju testa.", true);
+        }
+      }
+
+      // 7. Zatvaranje sesije
+      async function closeSession(id) {
+        const res = await fetch(`${API}/api/TestUnlock/sessions/${id}/close`, {
+          method: "POST",
+        });
+        const data = await res.json();
+        if (res.ok) {
+          showToast(data.message);
+          loadSessions();
+          loadGroupMembers();
+        } else {
+          showToast(data.message || "Greška pri zatvaranju sesije.", true);
+        }
+      }
+
+      // 8. Prikaz svih sesija uživo
+      async function loadSessions() {
+        const res = await fetch(`${API}/api/TestUnlock/sessions`);
+        const sessions = await res.json();
+        const box = document.getElementById("sessionsContainer");
+
+        if (!Array.isArray(sessions) || sessions.length === 0) {
+          box.innerHTML = `<p class="empty">Još nema otvorenih sesija. Otvorite prvu sesiju sa leve strane.</p>`;
+          return;
+        }
+
+        let html = "";
+        sessions.forEach((s) => {
+          const statusBadge = s.isActive
+            ? `<span class="badge badge-active">AKTIVNA</span>`
+            : `<span class="badge badge-closed">ZATVORENA</span>`;
+          const closeBtn = s.isActive
+            ? `<button class="btn-danger" onclick="closeSession(${s.id})">🔒 Zatvori sesiju</button>`
+            : "";
+
+          html += `<div class="session-box">
+                <div class="session-top">
+                    <div>
+                        <strong style="font-size:15px;">${s.testName}</strong> ${statusBadge}
+                    </div>
+                    ${closeBtn}
+                </div>
+                <div class="meta">
+                    QR/NFC Kod: <strong>${s.locationSessionCode}</strong> &nbsp;|&nbsp;
+                    Moodle Grupa ID: <strong>#${s.moodleUnlockGroupId}</strong> &nbsp;|&nbsp;
+                    Prisutnih: <strong>${s.unlockedStudents.length}</strong>
+                </div>`;
+
+          if (s.unlockedStudents.length === 0) {
+            html += `<p class="empty">Čeka se da studenti skeniraju QR kod / NFC...</p>`;
+          } else {
+            html += `<table><thead><tr><th>Student</th><th>Email</th><th>Metod</th><th>Vreme</th><th>Status</th></tr></thead><tbody>`;
+            s.unlockedStudents.forEach((u) => {
+              const time = new Date(u.unlockedAt).toLocaleTimeString("sr-RS");
+              const st = u.isUnlocked ? "✅ Otključano" : "🔒 Zaključano";
+              html += `<tr>
+                        <td><strong>${u.studentFullName}</strong></td>
+                        <td>${u.studentEmail}</td>
+                        <td><span class="badge badge-qr">${u.verificationMethod}</span></td>
+                        <td>${time}</td>
+                        <td>${st}</td>
+                    </tr>`;
+            });
+            html += `</tbody></table>`;
+          }
+          html += `</div>`;
+        });
+
+        box.innerHTML = html;
+      }
+
+      // Inicijalno učitavanje + automatsko osvežavanje na svake 3 sekunde!
+      loadCourses();
+      loadSessions();
+      setInterval(() => {
+        loadSessions();
+        loadGroupMembers();
+      }, 3000);
+    </script>
+  </body>
+</html>

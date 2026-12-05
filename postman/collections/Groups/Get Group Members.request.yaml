@@ -1,0 +1,7 @@
+$kind: http-request
+name: Get Group Members
+url: http://localhost:5218/api/Groups/:groupId/members
+method: GET
+pathVariables:
+  groupId: ""
+order: 1796509319923

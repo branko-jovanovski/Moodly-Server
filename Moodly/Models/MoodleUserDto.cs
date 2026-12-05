@@ -2,9 +2,15 @@ using System.Text.Json.Serialization;
 
 namespace Moodly.Models
 {
-    /// <summary>
-    /// Model za čitanje JSON odgovora koji vraća Moodle Web Service (core_user_get_users_by_field).
-    /// </summary>
+    public class MoodleRoleDto
+    {
+        [JsonPropertyName("roleid")]
+        public int RoleId { get; set; }
+
+        [JsonPropertyName("shortname")]
+        public string ShortName { get; set; } = string.Empty;
+    }
+
     public class MoodleUserDto
     {
         [JsonPropertyName("id")]
@@ -18,5 +24,8 @@ namespace Moodly.Models
 
         [JsonPropertyName("email")]
         public string Email { get; set; } = string.Empty;
+
+        [JsonPropertyName("roles")]
+        public List<MoodleRoleDto> Roles { get; set; } = new();
     }
 }

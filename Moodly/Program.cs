@@ -2,7 +2,6 @@ using Microsoft.EntityFrameworkCore;
 using Moodly.Data;
 using Moodly.Services;
 
-// 1. Učitavamo .env fajl (MOODLE_API_URL i MOODLE_TOKEN)
 DotNetEnv.Env.Load();
 
 var builder = WebApplication.CreateBuilder(args);
@@ -11,21 +10,32 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-// 2. Povezujemo SQLite bazu podataka (automatski kreira fajl moodly.db)
+// CORS: Omogućava da naš Dashboard i aplikacija kolega iz LII-1 pozivaju naš API
+builder.Services.AddCors(options =>
+{
+    options.AddDefaultPolicy(policy =>
+    {
+        policy.AllowAnyOrigin().AllowAnyMethod().AllowAnyHeader();
+    });
+});
+
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlite("Data Source=moodly.db"));
 
-// 3. Registrujemo naš Moodle servis
 builder.Services.AddHttpClient<MoodleService>();
 
 var app = builder.Build();
 
-// 4. Automatski kreiramo tabele u SQLite bazi ako ne postoje (radi i na Mac-u i na Windows-u!)
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
     db.Database.EnsureCreated();
 }
+
+app.UseCors();
+
+// Omogućava prikaz fajlova iz foldera wwwroot (naš Web Dashboard!)
+app.UseStaticFiles();
 
 if (app.Environment.IsDevelopment())
 {
