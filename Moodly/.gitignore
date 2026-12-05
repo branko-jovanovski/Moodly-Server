@@ -29,3 +29,6 @@ Desktop.ini
 *.db-shm
 *.db-wal
 appsettings.Local.json
+
+
+.env

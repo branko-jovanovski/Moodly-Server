@@ -1,11 +1,13 @@
 {
   "version": 2,
-  "dgSpecHash": "8KXH0mj+JME=",
+  "dgSpecHash": "fEHogyWU8gI=",
   "success": true,
   "projectFilePath": "/Users/branko/Documents/GitHub/Moodly-Server/Moodly/Moodly.csproj",
   "expectedPackageFiles": [
+    "/Users/branko/.nuget/packages/dotnetenv/3.2.0/dotnetenv.3.2.0.nupkg.sha512",
     "/Users/branko/.nuget/packages/microsoft.extensions.apidescription.server/10.0.0/microsoft.extensions.apidescription.server.10.0.0.nupkg.sha512",
     "/Users/branko/.nuget/packages/microsoft.openapi/3.11.0/microsoft.openapi.3.11.0.nupkg.sha512",
+    "/Users/branko/.nuget/packages/superpower/3.0.0/superpower.3.0.0.nupkg.sha512",
     "/Users/branko/.nuget/packages/swashbuckle.aspnetcore/11.0.1/swashbuckle.aspnetcore.11.0.1.nupkg.sha512",
     "/Users/branko/.nuget/packages/swashbuckle.aspnetcore.swagger/11.0.1/swashbuckle.aspnetcore.swagger.11.0.1.nupkg.sha512",
     "/Users/branko/.nuget/packages/swashbuckle.aspnetcore.swaggergen/11.0.1/swashbuckle.aspnetcore.swaggergen.11.0.1.nupkg.sha512",
